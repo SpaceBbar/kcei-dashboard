@@ -94,6 +94,7 @@ h1 em{font-style:normal;color:var(--gold-t)} h1 em.pk{color:var(--pink-t)}
 .plot text{font-family:var(--font)}
 .note{margin-top:8px;font-size:12.5px;font-weight:500;color:var(--mute)}
 .fig .vzb-card{margin-top:10px;flex:1}
+.fig .vzb-card[data-vzb]{min-height:calc(var(--vzb-unit) * 2)} /* 카드 기본값 min-height:100%가 제목·설명 높이만큼 그림 밖으로 넘치는 문제 방지 */
 .vzb-card[data-vzb="butterfly-fold"] .vzb-bf-tot{display:none}
 .vz-wait{display:flex;align-items:center;justify-content:center;min-height:200px;margin-top:10px;background:var(--panel);font-size:13px;color:var(--mute)}
 /* 표 */
