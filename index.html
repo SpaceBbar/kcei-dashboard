@@ -495,7 +495,7 @@ let CUR=null;
 $('cpAgg').addEventListener('click',async()=>{
   if(!CUR||CUR.n==null) return;
   const head=['필터_시군','필터_성별','필터_학교급','변수명','영역','문항군','문항','응답값','응답수','비율(%)'];
-  const rows=CUR.agg.map(([v,k,c,p])=>[state.sigun.join('·')||'전체',state.sex,state.school,v,VARS[v].area,VARS[v].group,VARS[v].name,k,c===-1?'5명 미만':c,p]);
+  const rows=CUR.agg.map(([v,k,c,p])=>[state.sigun.join('·')||'전체',state.sex,state.school,v,VARS[v].area,VARS[v].group,VARS[v].name,k,c===-1?'5명 미만':c,c===-1?'':p]);
   const tsv=[head,...rows].map(r=>r.join('\t')).join('\n');
   try{ await navigator.clipboard.writeText(tsv); $('cpMsg').textContent=rows.length+'행을 복사했습니다. 엑셀에 붙여 넣으세요.'; }catch(e){ $('cpMsg').textContent='복사할 수 없는 환경입니다.'; }
 });
